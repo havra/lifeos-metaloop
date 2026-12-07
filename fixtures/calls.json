@@ -1,0 +1,12 @@
+[
+ {
+  "id": "k1",
+  "title": "Follow up on promised intro from Tuesday call",
+  "detail": "Call transcript: 'I'll send you that intro'",
+  "person": "partner",
+  "urgency": 0.7,
+  "impact": 0.7,
+  "effort": 1,
+  "action": "Send the intro email"
+ }
+]

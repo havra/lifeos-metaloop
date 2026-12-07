@@ -1,0 +1,102 @@
+{
+ "signals": [
+  {
+   "id": "c1",
+   "title": "Prep for Thursday customer review",
+   "detail": "Calendar: customer QBR Thu 10:00, no prep doc yet",
+   "person": "customer",
+   "urgency": 0.8,
+   "impact": 0.8,
+   "effort": 2,
+   "action": "Draft a 1-page agenda and share it",
+   "source": "calendar"
+  },
+  {
+   "id": "e1",
+   "title": "Reply to vendor quote awaiting 4 days",
+   "detail": "Unanswered email thread with a quote request",
+   "person": "vendor",
+   "urgency": 0.7,
+   "impact": 0.6,
+   "effort": 1,
+   "action": "Send a short reply confirming next steps",
+   "source": "email"
+  },
+  {
+   "id": "e2",
+   "title": "Newsletter digest",
+   "detail": "Low-value newsletter",
+   "urgency": 0.1,
+   "impact": 0.1,
+   "effort": 1,
+   "action": "Archive",
+   "source": "email"
+  },
+  {
+   "id": "n1",
+   "title": "Turn 'home lab runbook' note into wiki page",
+   "detail": "Note edited 3x this week",
+   "urgency": 0.3,
+   "impact": 0.5,
+   "effort": 3,
+   "action": "Publish to wiki",
+   "source": "notes"
+  },
+  {
+   "id": "g1",
+   "title": "Stale PR needs review response",
+   "detail": "PR open 9 days with requested changes",
+   "urgency": 0.6,
+   "impact": 0.6,
+   "effort": 2,
+   "action": "Address review comments and push",
+   "source": "github"
+  },
+  {
+   "id": "a1",
+   "title": "Repeated question about BGP relay failover",
+   "detail": "Asked AI 3 times this week",
+   "urgency": 0.4,
+   "impact": 0.5,
+   "effort": 2,
+   "action": "Write a failover runbook",
+   "source": "ai_chats"
+  },
+  {
+   "id": "k1",
+   "title": "Follow up on promised intro from Tuesday call",
+   "detail": "Call transcript: 'I'll send you that intro'",
+   "person": "partner",
+   "urgency": 0.7,
+   "impact": 0.7,
+   "effort": 1,
+   "action": "Send the intro email",
+   "source": "calls"
+  },
+  {
+   "id": "u1",
+   "title": "Reduce context switching",
+   "detail": "42 app switches/hour yesterday afternoon",
+   "urgency": 0.2,
+   "impact": 0.4,
+   "effort": 2,
+   "action": "Block 2h focus time tomorrow",
+   "source": "app_usage"
+  },
+  {
+   "id": "i1",
+   "title": "Replace failing hypervisor NVMe",
+   "detail": "SMART FAILED, 99% wear on OS disk",
+   "urgency": 0.9,
+   "impact": 0.9,
+   "effort": 4,
+   "action": "Complete backups, swap disk, reinstall Proxmox",
+   "source": "infra"
+  }
+ ],
+ "expected_top": [
+  "calendar:c1",
+  "calls:k1",
+  "infra:i1"
+ ]
+}

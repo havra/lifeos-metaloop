@@ -1,0 +1,12 @@
+[
+ {
+  "id": "c1",
+  "title": "Prep for Thursday customer review",
+  "detail": "Calendar: customer QBR Thu 10:00, no prep doc yet",
+  "person": "customer",
+  "urgency": 0.8,
+  "impact": 0.8,
+  "effort": 2,
+  "action": "Draft a 1-page agenda and share it"
+ }
+]

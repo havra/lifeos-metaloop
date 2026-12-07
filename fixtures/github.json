@@ -1,0 +1,11 @@
+[
+ {
+  "id": "g1",
+  "title": "Stale PR needs review response",
+  "detail": "PR open 9 days with requested changes",
+  "urgency": 0.6,
+  "impact": 0.6,
+  "effort": 2,
+  "action": "Address review comments and push"
+ }
+]

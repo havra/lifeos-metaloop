@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Stdio MCP server for Orbit -> LifeOS LAN API. Install at /usr/local/bin/lifeos-mcp on the Orbit host.
+Env LIFEOS_API (default http://10.0.0.10:8787)."""
+import json, os, sys, urllib.request
+API = os.environ.get("LIFEOS_API") or "http://10.0.0.10:8787"
+TOOLS = [
+ {"name": "get_daily_opportunities", "description": "Today's ranked LifeOS opportunities to follow.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
+ {"name": "record_action", "description": "Record an action taken on a LifeOS opportunity.", "inputSchema": {"type": "object", "properties": {"opportunity_id": {"type": "string"}, "action": {"type": "string"}, "status": {"type": "string"}}, "required": ["opportunity_id", "action"]}},
+ {"name": "record_outcome", "description": "Record the outcome/feedback of an opportunity (accepted, dismissed, snoozed) and how people responded.", "inputSchema": {"type": "object", "properties": {"opportunity_id": {"type": "string"}, "status": {"type": "string", "enum": ["accepted", "dismissed", "snoozed"]}, "note": {"type": "string"}, "person": {"type": "string"}, "sentiment": {"type": "number"}}, "required": ["opportunity_id", "status"]}},
+]
+def http(path, body=None):
+    req = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=15) as r: return json.load(r)
+def call(name, a):
+    if name == "get_daily_opportunities": return http("/api/opportunities/today")
+    if name == "record_action": return http("/api/actions", a)
+    if name == "record_outcome": return http("/api/feedback", a)
+    raise ValueError("unknown tool")
+for line in sys.stdin:
+    try: m = json.loads(line)
+    except Exception: continue
+    mid, meth = m.get("id"), m.get("method")
+    if mid is None: continue
+    try:
+        if meth == "initialize": res = {"protocolVersion": m.get("params", {}).get("protocolVersion", "2025-03-26"), "capabilities": {"tools": {}}, "serverInfo": {"name": "lifeos", "version": "0.1.0"}}
+        elif meth == "tools/list": res = {"tools": TOOLS}
+        elif meth == "tools/call":
+            p = m["params"]; out = call(p["name"], p.get("arguments", {}))
+            res = {"content": [{"type": "text", "text": json.dumps(out)}]}
+        else: raise ValueError("method not found")
+        resp = {"jsonrpc": "2.0", "id": mid, "result": res}
+    except Exception as e:
+        resp = {"jsonrpc": "2.0", "id": mid, "error": {"code": -32000, "message": str(e)}}
+    sys.stdout.write(json.dumps(resp) + "\n"); sys.stdout.flush()

@@ -1,0 +1,11 @@
+[
+ {
+  "id": "n1",
+  "title": "Turn 'home lab runbook' note into wiki page",
+  "detail": "Note edited 3x this week",
+  "urgency": 0.3,
+  "impact": 0.5,
+  "effort": 3,
+  "action": "Publish to wiki"
+ }
+]

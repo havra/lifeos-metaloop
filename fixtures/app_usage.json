@@ -1,0 +1,11 @@
+[
+ {
+  "id": "u1",
+  "title": "Reduce context switching",
+  "detail": "42 app switches/hour yesterday afternoon",
+  "urgency": 0.2,
+  "impact": 0.4,
+  "effort": 2,
+  "action": "Block 2h focus time tomorrow"
+ }
+]

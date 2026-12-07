@@ -1,0 +1,21 @@
+[
+ {
+  "id": "e1",
+  "title": "Reply to vendor quote awaiting 4 days",
+  "detail": "Unanswered email thread with a quote request",
+  "person": "vendor",
+  "urgency": 0.7,
+  "impact": 0.6,
+  "effort": 1,
+  "action": "Send a short reply confirming next steps"
+ },
+ {
+  "id": "e2",
+  "title": "Newsletter digest",
+  "detail": "Low-value newsletter",
+  "urgency": 0.1,
+  "impact": 0.1,
+  "effort": 1,
+  "action": "Archive"
+ }
+]

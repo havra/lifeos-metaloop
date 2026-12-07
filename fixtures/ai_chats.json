@@ -1,0 +1,11 @@
+[
+ {
+  "id": "a1",
+  "title": "Repeated question about BGP relay failover",
+  "detail": "Asked AI 3 times this week",
+  "urgency": 0.4,
+  "impact": 0.5,
+  "effort": 2,
+  "action": "Write a failover runbook"
+ }
+]

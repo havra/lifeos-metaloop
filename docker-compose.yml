@@ -1,0 +1,17 @@
+services:
+  lifeos:
+    build: .
+    container_name: lifeos
+    restart: unless-stopped
+    env_file: [.env]
+    environment: [TZ=America/Los_Angeles]
+    # LAN only: bind to the docker host's LAN IP; no Traefik labels.
+    ports: ["${LIFEOS_API_BIND:-127.0.0.1}:8787:8787"]
+    volumes:
+      - lifeos-data:/app/data
+      - lifeos-reports:/app/reports
+      - lifeos-proposals:/app/proposals
+      - lifeos-config:/app/config
+    mem_limit: 256m
+    cpus: 0.5
+volumes: {lifeos-data: {}, lifeos-reports: {}, lifeos-proposals: {}, lifeos-config: {}}

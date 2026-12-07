@@ -1,0 +1,11 @@
+[
+ {
+  "id": "i1",
+  "title": "Replace failing hypervisor NVMe",
+  "detail": "SMART FAILED, 99% wear on OS disk",
+  "urgency": 0.9,
+  "impact": 0.9,
+  "effort": 4,
+  "action": "Complete backups, swap disk, reinstall Proxmox"
+ }
+]
