@@ -1,0 +1,24 @@
+# Example config. Copy to config/config.yaml and adjust for your setup:
+#   cp config/config.example.yaml config/config.yaml
+# All values below are generic placeholders; no live hosts, IPs or secrets.
+data_dir: data
+reports_dir: reports
+proposals_dir: proposals
+fixtures_dir: fixtures
+connectors: [calendar, email, notes, github, ai_chats, calls, app_usage, infra]
+weights:          # adjusted by `lifeos reflect`
+  urgency: 1.0
+  impact: 1.0
+  relationship: 1.0
+  effort_penalty: 0.5
+source_weights:
+  calendar: 1.0
+  email: 1.0
+  notes: 1.0
+  github: 1.0
+  ai_chats: 1.0
+  calls: 1.0
+  app_usage: 1.0
+  infra: 1.0
+top_n: 10
+learning_rate: 0.1

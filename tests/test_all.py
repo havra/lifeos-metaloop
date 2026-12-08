@@ -53,3 +53,16 @@ def test_api_actions_snooze(cfg):
     assert post("/api/feedback", {"opportunity_id": "notes:n1", "status": "snoozed"}) == 201
     assert Store(Path(cfg["data_dir"]) / "lifeos.db").outcomes() == []
     srv.shutdown()
+
+def test_save_never_writes_example_config(tmp_path, monkeypatch):
+    src = Path(__file__).resolve().parents[1] / "config/config.example.yaml"
+    (tmp_path / "config").mkdir()
+    ex = tmp_path / "config/config.example.yaml"; ex.write_bytes(src.read_bytes())
+    before = ex.read_bytes()
+    monkeypatch.delenv("LIFEOS_CONFIG", raising=False); monkeypatch.chdir(tmp_path)
+    assert C.config_path() == Path("config/config.example.yaml")
+    c = C.load(); c["source_weights"]["email"] = 1.5
+    C.save(c)
+    assert ex.read_bytes() == before
+    assert C.load(tmp_path / "config/config.yaml")["source_weights"]["email"] == 1.5
+    assert C.config_path() == Path("config/config.yaml")
