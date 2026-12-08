@@ -20,5 +20,9 @@ def load(path=None):
 
 def save(cfg, path=None):
     p = Path(path) if path else config_path()
+    if p.name == EXAMPLE_CONFIG.name:
+        # The shipped example is read-only: write the real config next to it instead.
+        p = p.with_name(DEFAULT_CONFIG.name)
+    p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w") as f:
         yaml.safe_dump(cfg, f, sort_keys=False)
